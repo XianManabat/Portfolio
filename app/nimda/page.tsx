@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useState } from "react";
+import { useState } from "react";
 import { useEffect } from "react";               
 import { useRouter } from "next/navigation";     
 import { supabase } from "@/lib/supabase";  
@@ -24,6 +24,11 @@ export default function Admin() {
       body: JSON.stringify({ text }),
     });
     setText("");
+  }
+
+  async function logOut() {
+    await supabase.auth.signOut();
+    router.replace("/adminlogin");
   }
 
   return (
@@ -51,9 +56,13 @@ export default function Admin() {
           Send
         </button>
 
-        <Link href="/" className="mt-6 block text-center text-sm text-zinc-400 hover:text-indigo-400">
-          ← Back
-        </Link>
+        
+        <button
+            onClick={logOut}
+            className="mt-4 w-full rounded-lg border border-zinc-700 py-2 text-sm text-zinc-300 hover:border-indigo-400 hover:text-indigo-400 transition"
+          >
+            Log out
+        </button>
       </div>
     </main>
   );
