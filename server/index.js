@@ -13,6 +13,8 @@ app.get("/api/ping", ( req , res ) => {
     res.json("ok gumagana yung server");
 });
 
+
+// will be used for welcomestatement
 app.post("/api/message", ( req , res ) => {
   message = req.body.text;
   res.json({ok: true});
@@ -23,5 +25,5 @@ app.get("/api/message", ( req , res ) => {
 });
 
 app.listen(PORT, () => {
-  console.log("gumagana ang server tanga!!!");
+  console.log("Server working!!!");
 });

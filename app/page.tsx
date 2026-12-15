@@ -22,7 +22,7 @@ export default function Home() {
         <p className="mb-2 text-xs uppercase tracking-widest text-indigo-400">
           Latest message
         </p>
-        {/* shows a fallback text when the message is empty */}
+        {/* this will be used for welcome statement */}
         <p className="text-lg">{message || "No message yet."}</p>
       </div>
 
