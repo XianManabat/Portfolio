@@ -1,10 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { use, useState } from "react";
+import { useEffect } from "react";               
+import { useRouter } from "next/navigation";     
+import { supabase } from "@/lib/supabase";  
 
 export default function Admin() {
+  const router = useRouter();
   const [text, setText] = useState("");
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (!data.session) router.replace("/adminlogin")
+    });
+  }, []);
+
 
   async function send() {
     await fetch("http://localhost:4000/api/message", {
