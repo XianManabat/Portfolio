@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { useRouter } from "next/navigation";
 
 export default function Login() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [number, setNumber] = useState("");
   const [password, setPassword] = useState("");
@@ -16,9 +18,10 @@ export default function Login() {
   }
 
   async function logIn() {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setStatus(error ? error.message : "Logged in!");
-  }
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) setStatus(error.message);
+  else router.replace("/nimda");   // add useRouter here too
+}
 
   return (
     // should be very secure, registered device are only allowed to enter, and one number to receive verification
