@@ -11,6 +11,8 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
   const [verification, setVerification] = useState(""); //for later use
+  const [step, setStep] = useState<"password" | "code">("password");
+  const [code, setCode] = useState("");
 
   /*  
   async function signUp() {
@@ -21,10 +23,19 @@ export default function Login() {
   async function logIn() {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) setStatus(error.message);
-  else router.replace("/nimda");   // add useRouter here too
+  await supabase.auth.signOut();
+  const { error: otpError } = await supabase.auth.signInWithOtp({
+    email,
+    options: {shouldCreateUser: false}
+  });
+  if (otpError) return setStatus(otpError.message);
+  setStep("code");
+  setStatus("Code sent to email.");
 }
   async function verify() {
-
+    const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" })
+    if (error) setStatus(error.message);
+    else router.replace("/nimda")
   }
 
 
@@ -76,6 +87,13 @@ export default function Login() {
           <p className="mt-4 text-center text-sm text-zinc-400">{status}</p>
         )}
       </div>
+
+      {step === "code" && (
+          <>
+            <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Code" />
+            <button onClick={verify}>Verify</button>
+          </>
+        )}
     </main>
   );
 }
