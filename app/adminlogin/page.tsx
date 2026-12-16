@@ -10,18 +10,24 @@ export default function Login() {
   const [number, setNumber] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
-  // const [verification, setVerification] = useState(""); for later use
+  const [verification, setVerification] = useState(""); //for later use
 
+  /*  
   async function signUp() {
     const { error } = await supabase.auth.signUp({ email, password });
     setStatus(error ? error.message : "Signed up! Check your email to confirm.");
-  }
+  }*/
 
   async function logIn() {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) setStatus(error.message);
   else router.replace("/nimda");   // add useRouter here too
 }
+  async function verify() {
+
+  }
+
+
 
   return (
     // should be very secure, registered device are only allowed to enter, and one number to receive verification
@@ -57,13 +63,13 @@ export default function Login() {
           Log in
         </button>
 
-        {/* secondary action */}
+        {/* secondary action  
         <button
           onClick={signUp}
           className="mt-3 w-full rounded-lg border border-zinc-700 py-2 text-sm text-zinc-300 hover:border-indigo-400 hover:text-indigo-400 transition"
         >
           Sign up
-        </button>
+        </button>*/}
 
         {/* shows success or error text; hidden when empty */}
         {status && (
