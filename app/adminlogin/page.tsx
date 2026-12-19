@@ -10,35 +10,42 @@ export default function Login() {
   const [number, setNumber] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
-  const [verification, setVerification] = useState(""); //for later use
-  const [step, setStep] = useState<"password" | "code">("password");
-  const [code, setCode] = useState("");
+  const [step, setStep] = useState<"password" | "code">("password"); // which stage is showing
+  const [code, setCode] = useState(""); // the emailed code
 
-  /*  
+  /*
   async function signUp() {
     const { error } = await supabase.auth.signUp({ email, password });
     setStatus(error ? error.message : "Signed up! Check your email to confirm.");
   }*/
 
+  // stage 1: check password, then email a code
   async function logIn() {
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) setStatus(error.message);
-  await supabase.auth.signOut();
-  const { error: otpError } = await supabase.auth.signInWithOtp({
-    email,
-    options: {shouldCreateUser: false}
-  });
-  if (otpError) return setStatus(otpError.message);
-  setStep("code");
-  setStatus("Code sent to email.");
-}
-  async function verify() {
-    const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" })
-    if (error) setStatus(error.message);
-    else router.replace("/nimda")
+    // check the password
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    // wrong password: show the error and STOP (no code is sent)
+    if (error) return setStatus(error.message);
+
+    // drop the session so you are not logged in until the code is verified
+    await supabase.auth.signOut();
+
+    // email the code (shouldCreateUser: false = never create new accounts)
+    const { error: otpError } = await supabase.auth.signInWithOtp({
+      email,
+      options: { shouldCreateUser: false },
+    });
+    if (otpError) return setStatus(otpError.message);
+
+    setStep("code"); // show the code box
+    setStatus("Code sent to email.");
   }
 
-
+  // stage 2: check the code, which creates the real session
+  async function verify() {
+    const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
+    if (error) setStatus(error.message);
+    else router.replace("/nimda");
+  }
 
   return (
     // should be very secure, registered device are only allowed to enter, and one number to receive verification
@@ -74,36 +81,29 @@ export default function Login() {
           Log in
         </button>
 
-        {/* secondary action  
-        <button
-          onClick={signUp}
-          className="mt-3 w-full rounded-lg border border-zinc-700 py-2 text-sm text-zinc-300 hover:border-indigo-400 hover:text-indigo-400 transition"
-        >
-          Sign up
-        </button>*/}
+        {/* code box: only shows after the code is emailed, now INSIDE the card */}
+        {step === "code" && (
+          <>
+            <input
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              placeholder="Code"
+              className="mt-3 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2 outline-none focus:border-indigo-400"
+            />
+            <button
+              onClick={verify}
+              className="mt-3 w-full rounded-lg bg-indigo-500 py-2 font-medium hover:bg-indigo-400 transition"
+            >
+              Verify
+            </button>
+          </>
+        )}
 
         {/* shows success or error text; hidden when empty */}
         {status && (
           <p className="mt-4 text-center text-sm text-zinc-400">{status}</p>
         )}
       </div>
-
-      {step === "code" && (
-        <>
-          <input
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="Code"
-            className="mt-3 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2 outline-none focus:border-indigo-400"
-          />
-          <button
-            onClick={verify}
-            className="mt-3 w-full rounded-lg bg-indigo-500 py-2 font-medium hover:bg-indigo-400 transition"
-          >
-            Verify
-          </button>
-        </>
-      )}
     </main>
   );
 }
