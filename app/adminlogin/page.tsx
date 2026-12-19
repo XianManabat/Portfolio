@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
 
 export default function Login() {
@@ -10,9 +9,6 @@ export default function Login() {
   const [number, setNumber] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState("");
-  const [step, setStep] = useState<"password" | "code">("password"); // which stage is showing
-  const [code, setCode] = useState(""); // the emailed code
-
 
   /*
   async function signUp() {
@@ -20,32 +16,20 @@ export default function Login() {
     setStatus(error ? error.message : "Signed up! Check your email to confirm.");
   }*/
 
-  // stage 1: check password, then email a code
+  // step 1: send email + password to OUR server (not supabase)
+  // the server checks the password, makes the code, emails it, and sets the loginId cookie
   async function logIn() {
-    // check the password
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    // wrong password: show the error and STOP (no code is sent)
-    if (error) return setStatus(error.message);
-
-    // drop the session so you are not logged in until the code is verified
-    await supabase.auth.signOut();
-
-    // email the code (shouldCreateUser: false = never create new accounts)
-    const { error: otpError } = await supabase.auth.signInWithOtp({
-      email,
-      options: { shouldCreateUser: false },
+    const res = await fetch("http://localhost:4000/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }), // turns the object into JSON text
+      credentials: "include",                    // lets the browser SAVE the loginId cookie from the server
     });
-    if (otpError) return setStatus(otpError.message);
 
-    setStep("code"); // show the code box
-    setStatus("Code sent to email.");
-  }
+    const data = await res.json();               // the server's reply: { ok: true } or { ok: false, error: "..." }
+    if (!data.ok) return setStatus(data.error);  // wrong password: show the error and stop
 
-  // stage 2: check the code, which creates the real session
-  async function verify() {
-    const { error } = await supabase.auth.verifyOtp({ email, token: code, type: "email" });
-    if (error) setStatus(error.message);
-    else router.replace("/nimda");
+    router.replace("/adminverify");              // password ok: go to the verify page to type the code
   }
 
   return (
@@ -81,24 +65,6 @@ export default function Login() {
         >
           Log in
         </button>
-
-        {/* code box: only shows after the code is emailed, now INSIDE the card */}
-        {step === "code" && (
-          <>
-            <input
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              placeholder="Code"
-              className="mt-3 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2 outline-none focus:border-indigo-400"
-            />
-            <button
-              onClick={verify}
-              className="mt-3 w-full rounded-lg bg-indigo-500 py-2 font-medium hover:bg-indigo-400 transition"
-            >
-              Verify
-            </button>
-          </>
-        )}
 
         {/* shows success or error text; hidden when empty */}
         {status && (
