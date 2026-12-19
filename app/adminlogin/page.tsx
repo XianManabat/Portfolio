@@ -18,8 +18,9 @@ export default function Login() {
 
   // step 1: send email + password to OUR server (not supabase)
   // the server checks the password, makes the code, emails it, and sets the loginId cookie
+  // "/api/login" (no localhost) = app/api/login/route.ts on the same site, so it works on Vercel
   async function logIn() {
-    const res = await fetch("http://localhost:4000/api/login", {
+    const res = await fetch("/api/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }), // turns the object into JSON text

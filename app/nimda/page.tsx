@@ -3,31 +3,32 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useEffect } from "react";               
-import { useRouter } from "next/navigation";     
-import { supabase } from "@/lib/supabase";  
+import { useRouter } from "next/navigation";
 
 export default function Admin() {
   const router = useRouter();
   const [text, setText] = useState("");
 
+  // ask the server if the session cookie is valid; if not, back to login
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (!data.session) router.replace("/adminlogin")
+    fetch("/api/session").then((res) => {
+      if (!res.ok) router.replace("/adminlogin");
     });
   }, []);
 
 
   async function send() {
-    await fetch("http://localhost:4000/api/message", {
+    const res = await fetch("/api/message", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text }),
     });
+    if (res.status === 401) return router.replace("/adminlogin"); // session expired
     setText("");
   }
 
   async function logOut() {
-    await supabase.auth.signOut();
+    await fetch("/api/logout", { method: "POST" }); // server deletes the session
     router.replace("/adminlogin");
   }
 
