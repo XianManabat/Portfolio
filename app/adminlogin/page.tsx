@@ -13,6 +13,7 @@ export default function Login() {
   const [step, setStep] = useState<"password" | "code">("password"); // which stage is showing
   const [code, setCode] = useState(""); // the emailed code
 
+
   /*
   async function signUp() {
     const { error } = await supabase.auth.signUp({ email, password });
