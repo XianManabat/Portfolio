@@ -1,0 +1,85 @@
+@reference "../app/globals.css";
+
+.dialog {
+  @apply m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-zinc-800 bg-zinc-900 text-zinc-100;
+  animation: enter 200ms ease-out;
+}
+
+.dialog::backdrop {
+  @apply bg-black/70;
+}
+
+/* stop the page behind from scrolling while the pop-up is open */
+body:has(.dialog[open]) {
+  @apply overflow-hidden;
+}
+
+.content {
+  @apply flex flex-col gap-4 p-6;
+}
+
+.title {
+  @apply text-2xl font-bold tracking-tight;
+}
+
+.body {
+  @apply text-sm leading-relaxed text-zinc-300;
+}
+
+.checkboxRow {
+  @apply flex cursor-pointer items-start gap-3 text-sm;
+}
+
+.checkbox {
+  @apply mt-0.5 size-4 shrink-0 cursor-pointer accent-indigo-400;
+}
+
+.termsLink {
+  @apply cursor-pointer self-start text-left text-sm text-indigo-400 underline underline-offset-4 hover:text-indigo-300;
+}
+
+.terms {
+  @apply max-h-[35dvh] space-y-3 overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 p-4 text-sm leading-relaxed text-zinc-300;
+}
+
+.terms[hidden] {
+  @apply hidden;
+}
+
+.termsHeading {
+  @apply text-base font-bold text-zinc-100;
+}
+
+.termsList {
+  @apply mt-1 list-disc space-y-1 pl-5;
+}
+
+.buttons {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.acceptBtn,
+.declineBtn {
+  @apply cursor-pointer rounded-full border px-4 py-2 text-sm;
+}
+
+.acceptBtn {
+  @apply border-indigo-400 bg-indigo-400 font-medium text-zinc-950 hover:bg-indigo-300 disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.declineBtn {
+  @apply border-zinc-700 hover:border-indigo-400 hover:text-indigo-400;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: none;
+  }
+}

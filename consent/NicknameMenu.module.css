@@ -1,0 +1,75 @@
+@reference "../app/globals.css";
+
+.wrapper {
+  @apply fixed top-4 right-4 z-40 flex flex-col items-end gap-2 text-sm text-zinc-100;
+}
+
+.nicknameBtn {
+  @apply max-w-[calc(100vw-2rem)] cursor-pointer truncate rounded-full border border-zinc-700 bg-zinc-900 px-5 py-2 hover:border-indigo-400 hover:text-indigo-400;
+}
+
+.panel {
+  @apply flex w-56 flex-col rounded-2xl border border-zinc-800 bg-zinc-900 p-2;
+  animation: enter 150ms ease-out;
+}
+
+.menuItem {
+  @apply cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-zinc-800 hover:text-indigo-400;
+}
+
+.label {
+  @apply px-1 pb-2 text-zinc-400;
+}
+
+.input {
+  @apply w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-base;
+}
+
+.error {
+  @apply px-1 py-1 text-xs text-red-400;
+}
+
+.saveBtn,
+.yesBtn,
+.cancelBtn {
+  @apply cursor-pointer rounded-full border px-4 py-2;
+}
+
+.saveBtn {
+  @apply border-indigo-400 bg-indigo-400 font-medium text-zinc-950 hover:bg-indigo-300;
+}
+
+.confirm {
+  @apply m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-zinc-100;
+  animation: enter 150ms ease-out;
+}
+
+.confirm::backdrop {
+  @apply bg-black/70;
+}
+
+.confirmButtons {
+  @apply mt-4 grid grid-cols-2 gap-3;
+}
+
+.yesBtn {
+  @apply border-red-400 text-red-400 hover:bg-red-400 hover:text-zinc-950;
+}
+
+.cancelBtn {
+  @apply border-zinc-700 hover:border-indigo-400 hover:text-indigo-400;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .confirm {
+    animation: none;
+  }
+}
