@@ -3,13 +3,13 @@
 **Title:** Before you continue
 
 **Body:**
-Welcome to [Site Name], the portfolio of Xian [Last Name]. Before you enter, please review the Terms of Use and Privacy Notice. They explain how you may use this site and what information is collected, including your nickname, visit tracking, website ratings and messages you send. If you decline, you can still view the basic version of the site.
+Welcome to my Personal Portfolio page, the portfolio of Jeremiah Felix M. Manabat. Before you enter, please review the Terms of Use and Privacy Notice. They explain how you may use this site and what information is collected, including your nickname, visit tracking, website ratings and messages you send. If you decline, you can still view the basic version of the site.
 
 **Checkbox:** I have read and agree to the Terms of Use and Privacy Notice.
 
-**Link:** Read the full Terms and Privacy Notice
+**Link:** view terms and conditions
 
-**Buttons:** I Accept · I Do Not Accept
+**Buttons:** Accept · Decline
 
 ## 2. If the visitor declines
 
@@ -19,7 +19,7 @@ The pop-up closes and the visitor sees the base website. They can browse project
 
 **Effective date:** [Date] · **Version:** 1.0
 
-**3.1 Agreement.** These Terms and Conditions govern your use of [Site Name] (the "Site"), the personal portfolio of Xian [Last Name] (the "Owner"). By selecting "I Accept" in the consent pop-up, you agree to these Terms and to the Privacy Notice in Section 4.
+**3.1 Agreement.** These Terms and Conditions govern your use of [Site Name] (the "Site"), the personal portfolio of Xian [Last Name] (the "Owner"). By selecting "Accept" in the consent pop-up, you agree to these Terms and to the Privacy Notice in Section 4.
 
 **3.2 Definitions.**
 - **Visitor ("you"):** anyone who opens the Site.
@@ -92,7 +92,7 @@ If you decline, nothing about you is saved. Your "declined" choice is remembered
 - to remember your consent choice;
 - to keep the Site secure and working.
 
-**4.5 Basis for collecting it.** Your data is collected based on the consent you give by selecting "I Accept."
+**4.5 Basis for collecting it.** Your data is collected based on the consent you give by selecting "Accept."
 
 **4.6 Who handles it.** The Site is hosted on Vercel, which runs the server and keeps technical logs. Nicknames, visit records, ratings and messages are stored in [database service]. Your data is not shared with anyone else.
 

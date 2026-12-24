@@ -72,12 +72,25 @@ export default function ConsentModal({ terms }: { terms: string }) {
 
 function ConsentDialog({ terms }: { terms: string }) {
   const { accept, decline } = useConsent();
-  const [agreed, setAgreed] = useState(false);
+  // [REMOVED] `agreed` state: the checkbox is gone, clicking ACCEPT is the agreement
   const [showTerms, setShowTerms] = useState(false);
+  // [ADDED] becomes true once the terms box is scrolled to the bottom; unlocks the buttons
+  const [hasRead, setHasRead] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const checkboxRef = useRef<HTMLInputElement>(null); // first focusable item
-  const declineRef = useRef<HTMLButtonElement>(null); // last focusable item
+  // [CHANGED] new focus order is: link, (terms box if open), Accept, Decline
+  const linkRef = useRef<HTMLButtonElement>(null); // first focusable item
+  const termsRef = useRef<HTMLDivElement>(null);
+  const declineRef = useRef<HTMLButtonElement>(null); // last item once unlocked
   const text = parseTerms(terms);
+
+  // [ADDED] scrollTop = how far it's scrolled, clientHeight = visible height,
+  // scrollHeight = full content height. The -8 gives a little slack for rounding.
+  function handleTermsScroll(e: React.UIEvent<HTMLDivElement>) {
+    const box = e.currentTarget;
+    if (box.scrollTop + box.clientHeight >= box.scrollHeight - 8) {
+      setHasRead(true);
+    }
+  }
 
   // showModal() dims the page and blocks everything behind the dialog
   function open() {
@@ -90,12 +103,20 @@ function ConsentDialog({ terms }: { terms: string }) {
     if (e.key !== "Tab") return;
 
     // keep Tab going in a circle inside the pop-up
-    if (e.shiftKey && e.target === checkboxRef.current) {
+    // [CHANGED] first/last items updated for the new layout (purpose: Tab never leaves the pop-up)
+    // disabled buttons can't take focus, so until read the last item is the box or the link
+    const first = linkRef.current;
+    const last = hasRead
+      ? declineRef.current
+      : showTerms
+        ? termsRef.current
+        : linkRef.current;
+    if (e.shiftKey && e.target === first) {
       e.preventDefault();
-      declineRef.current?.focus();
-    } else if (!e.shiftKey && e.target === declineRef.current) {
+      last?.focus();
+    } else if (!e.shiftKey && e.target === last) {
       e.preventDefault();
-      checkboxRef.current?.focus();
+      first?.focus();
     }
   }
 
@@ -111,6 +132,8 @@ function ConsentDialog({ terms }: { terms: string }) {
       onClose={open} // some browsers force-close on a second Esc
     >
       <div className={styles.content}>
+        {/* [CHANGED] title is hidden on screen (your design has none) but kept
+            for screen readers, which announce it when the pop-up opens */}
         <h2 id="consent-title" className={styles.title}>
           {text.title}
         </h2>
@@ -118,18 +141,11 @@ function ConsentDialog({ terms }: { terms: string }) {
           {text.body}
         </p>
 
-        <label className={styles.checkboxRow}>
-          <input
-            ref={checkboxRef}
-            type="checkbox"
-            className={styles.checkbox}
-            checked={agreed}
-            onChange={(e) => setAgreed(e.target.checked)}
-          />
-          <span>{text.checkbox}</span>
-        </label>
+        {/* [REMOVED] checkbox row: not in the design; ACCEPT itself is the consent */}
 
+        {/* [MOVED] "view terms and conditions" link now comes right after the text */}
         <button
+          ref={linkRef}
           type="button"
           className={styles.termsLink}
           aria-expanded={showTerms}
@@ -139,22 +155,27 @@ function ConsentDialog({ terms }: { terms: string }) {
           {text.link}
         </button>
 
+        {/* full terms open below the link */}
         <div
+          ref={termsRef}
           id="consent-terms"
           className={styles.terms}
           hidden={!showTerms}
           role="region"
           aria-label="Full Terms and Privacy Notice"
           tabIndex={0} // lets keyboard users scroll it
+          onScroll={handleTermsScroll} // [ADDED] watches for the bottom
         >
           {renderTerms(text.fullTerms)}
         </div>
 
+        {/* [MOVED] buttons sit at the bottom, under the terms box */}
+        {/* [ADDED] disabled={!hasRead}: always visible, but dimmed and unclickable until read */}
         <div className={styles.buttons}>
           <button
             type="button"
             className={styles.acceptBtn}
-            disabled={!agreed}
+            disabled={!hasRead}
             onClick={accept}
           >
             {text.acceptLabel}
@@ -163,6 +184,7 @@ function ConsentDialog({ terms }: { terms: string }) {
             ref={declineRef}
             type="button"
             className={styles.declineBtn}
+            disabled={!hasRead}
             onClick={decline}
           >
             {text.declineLabel}

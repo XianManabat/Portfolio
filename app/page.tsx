@@ -23,7 +23,7 @@ export default function Home() {
           Latest message
         </p>
         {/* this will be used for welcome statement */}
-        <p className="text-lg">{message || "No message yet."}</p>
+        <p className="text-lg">{message || "No message yet."}</p>q
       </div>
 
       {/* navigation links styled as pill buttons */}
