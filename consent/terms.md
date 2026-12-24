@@ -19,7 +19,7 @@ The pop-up closes and the visitor sees the base website. They can browse project
 
 **Effective date:** [Date] · **Version:** 1.0
 
-**3.1 Agreement.** These Terms and Conditions govern your use of [Site Name] (the "Site"), the personal portfolio of Xian [Last Name] (the "Owner"). By selecting "Accept" in the consent pop-up, you agree to these Terms and to the Privacy Notice in Section 4.
+**3.1 Agreement.** These Terms and Conditions govern your use of [Site Name] (the "Site"), the personal portfolio of Jeremiah Felix M. Manabat (the "Owner"). By selecting "Accept" in the consent pop-up, you agree to these Terms and to the Privacy Notice in Section 4.
 
 **3.2 Definitions.**
 - **Visitor ("you"):** anyone who opens the Site.
@@ -63,13 +63,13 @@ The pop-up closes and the visitor sees the base website. They can browse project
 
 **3.17 Severability.** If any part of these Terms is found invalid, the rest stays in effect.
 
-**3.18 Contact.** Questions about these Terms can be sent to [your email address].
+**3.18 Contact.** Questions about these Terms can be sent to xianmananat@gmail.com.
 
 ## 4. Privacy Notice
 
 This notice explains how personal data is handled under the Data Privacy Act of 2012 (Republic Act No. 10173). Data is collected only from visitors who accept.
 
-**4.1 Who is responsible.** Xian [Last Name], the Owner of the Site, decides how your data is collected and used.
+**4.1 Who is responsible.** Jeremiah Felix M. Manabat, the Owner of the Site, decides how your data is collected and used.
 
 **4.2 What is collected.**
 - **Consent choice:** that you accepted, the date, and the Terms version, stored in your browser.
@@ -109,4 +109,4 @@ If you decline, nothing about you is saved. Your "declined" choice is remembered
 
 **4.10 Data breach.** If a breach affects your personal data, the Owner will notify affected visitors and the National Privacy Commission as required by law.
 
-**4.11 Contact.** For privacy requests, email [your email address].
+**4.11 Contact.** For privacy requests, email xianmananat@gmail.com
