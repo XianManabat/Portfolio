@@ -3,9 +3,28 @@ import Link from "next/link"
 
 export default function Acheivements() {
   return (
-    <div>
-      <h1> this will be the Acheivements page</h1>
-      <Link href="/">Back</Link>
-    </div>
+    <main> 
+      <div>
+        <h1> this will be the Acheivements page</h1>
+        <Link href="/">close</Link>
+      </div>
+
+      {/*resume*/}
+      <section id="projects" className="px-6 py-24">
+          <h2 className="text-3xl font-bold">resume</h2>
+      </section>
+
+       {/*Projects*/}
+      <section id="projects" className="px-6 py-24">
+          <h2 className="text-3xl font-bold">Projects</h2>
+      </section>
+
+      {/*certificate*/}
+      <section id="footer" className="px-6 py-24">
+          <h2 className="text-3xl font-bold">certificate</h2>
+      </section>
+
+
+    </main>
   );
 }

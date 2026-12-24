@@ -17,27 +17,26 @@ export default function Home() {
     <main className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center justify-center gap-10 px-6">
       <h1 className="text-4xl font-bold tracking-tight">Welcome</h1>
 
-      {/* card that shows the admin's message */}
+      {/* card that shows the admin's message 
       <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-center">
         <p className="mb-2 text-xs uppercase tracking-widest text-indigo-400">
           Latest message
         </p>
-        {/* this will be used for welcome statement */}
+        
         <p className="text-lg">{message || "No message yet."}</p>q
       </div>
+      */}
+      {/*Projects*/}
+      <section id="projects" className="px-6 py-24">
+          <h2 className="text-3xl font-bold">Projects</h2>
+      </section>
 
-      {/* navigation links styled as pill buttons */}
-      <nav className="flex flex-wrap justify-center gap-3">
-        <Link href="/secret" className="rounded-full border border-zinc-700 px-5 py-2 text-sm hover:border-indigo-400 hover:text-indigo-400 transition">
-          Secret page
-        </Link>
-        <Link href="/nimda" className="rounded-full border border-zinc-700 px-5 py-2 text-sm hover:border-indigo-400 hover:text-indigo-400 transition">
-          Admin page
-        </Link>
-        <Link href="/resume" className="rounded-full border border-zinc-700 px-5 py-2 text-sm hover:border-indigo-400 hover:text-indigo-400 transition">
-          Achievements page
-        </Link>
-      </nav>
+      {/*Footers*/}
+      <section id="footer" className="px-6 py-24">
+          <h2 className="text-3xl font-bold">footer</h2>
+      </section>
+
+ 
     </main>
   );
 }
