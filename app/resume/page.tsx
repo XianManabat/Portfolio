@@ -10,7 +10,7 @@ export default function Acheivements() {
       </div>
 
       {/*resume*/}
-      <section id="projects" className="px-6 py-24">
+      <section id="resume" className="px-6 py-24">
           <h2 className="text-3xl font-bold">resume</h2>
       </section>
 
@@ -20,7 +20,7 @@ export default function Acheivements() {
       </section>
 
       {/*certificate*/}
-      <section id="footer" className="px-6 py-24">
+      <section id="certificate" className="px-6 py-24">
           <h2 className="text-3xl font-bold">certificate</h2>
       </section>
 
