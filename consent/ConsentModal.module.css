@@ -44,7 +44,7 @@ body:has(.dialog[open]) {
 
 /* [CHANGED] small centered link under the buttons */
 .termsLink {
-  @apply cursor-pointer text-xs text-zinc-700 underline-offset-4 hover:underline;
+  @apply cursor-pointer text-xs text-blue-600 underline-offset-4 hover:underline;
 }
 
 /* [CHANGED] terms box matches the glass (was dark) */
