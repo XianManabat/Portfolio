@@ -35,11 +35,11 @@ export default function Login() {
 
   return (
     // should be very secure, registered device are only allowed to enter, and one number to receive verification
-    <main className="min-h-screen bg-zinc-950 text-zinc-100 flex items-center justify-center px-6">
+    <main className="min-h-screen bg-black bg-[radial-gradient(circle_at_60%_45%,#5B6BD0_0%,transparent_40%),radial-gradient(circle_at_25%_60%,#1E3A8A_0%,transparent_45%)] text-white flex items-center justify-center px-6">
       {/* login card */}
-      <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-8">
-        <h1 className="text-2xl font-bold">Admin login</h1>
-        <p className="mt-1 mb-6 text-sm text-zinc-400">
+      <div className="w-full max-w-sm rounded-3xl border-2 border-[#1E90FF] bg-white/15 p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_8px_32px_rgba(0,0,0,0.4)] backdrop-blur-xl backdrop-saturate-150">
+        <h1 className="text-center text-2xl font-bold">Admin login</h1>
+        <p className="mt-1 mb-6 text-center text-sm text-white/80">
           Authorized access only.
         </p>
 
@@ -48,7 +48,7 @@ export default function Login() {
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2 outline-none focus:border-indigo-400"
+          className="w-full rounded-xl bg-white/30 px-4 py-2 text-center text-lg placeholder:text-white shadow-[inset_0_3px_4px_rgba(0,0,0,0.25)] outline-none focus:ring-2 focus:ring-[#1E90FF]"
         />
 
         <input
@@ -56,20 +56,20 @@ export default function Login() {
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-3 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-2 outline-none focus:border-indigo-400"
+          className="mt-5 w-full rounded-xl bg-white/30 px-4 py-2 text-center text-lg placeholder:text-white shadow-[inset_0_3px_4px_rgba(0,0,0,0.25)] outline-none focus:ring-2 focus:ring-[#1E90FF]"
         />
 
         {/* main action */}
         <button
           onClick={logIn}
-          className="mt-5 w-full rounded-lg bg-indigo-500 py-2 font-medium hover:bg-indigo-400 transition"
+          className="mt-16 block w-32 cursor-pointer rounded-full bg-white/70 py-1 text-black hover:bg-white/90 transition"
         >
           Log in
         </button>
 
         {/* shows success or error text; hidden when empty */}
         {status && (
-          <p className="mt-4 text-center text-sm text-zinc-400">{status}</p>
+          <p className="mt-4 text-center text-sm text-white">{status}</p>
         )}
       </div>
     </main>

@@ -4,30 +4,34 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 
 export default function Home() {
-  const [message, setMessage] = useState("");
   const [title, setTitle] = useState("Currently in beta, hire me for the full release.");
     const [subtitle, setSubtitle] = useState("By: Jeremiah Felix (xian) M. Manabat");
 
   useEffect(() => {
-    fetch("/api/message")
+    fetch("/api/hero")
       .then((res) => res.json())
-      .then((data) => setMessage(data.text));
+      .then((data) => {
+        // nothing saved yet = keep the starting text above
+        if (data.title) setTitle(data.title);
+        if (data.subtitle) setSubtitle(data.subtitle);
+      });
   }, []);
 
   return (
     // full-screen dark background, everything centered
-    <main className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center justify-center gap-10 px-6">
+    <main className="min-h-screen bg-white text-zinc-100 flex flex-col items-center justify-center gap-10">
       
     
 
-      {/* card that shows the admin's message */}
-      <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-center">
-        <p className="mb-2 text-xs uppercase tracking-widest text-indigo-400">
-          Latest message
-        </p>
-        
-        <p className="text-lg">{message || "No message yet."}</p>q
-      </div>
+      {/* hero: title and subtitle come from the admin's editing panel */}
+      <section id="hero" className="flex min-h-screen w-full flex-col items-center justify-center">
+        <div className="w-full bg-[#F5F5F7] px-6 py-8 text-center text-[#1D1D1F]">
+          <h1 className="mx-auto max-w-2xl text-3xl sm:text-[42px] font-semibold leading-none tracking-tight uppercase">
+            {title}
+          </h1>
+          <p className="mt-4 text-xs">{subtitle}</p>
+        </div>
+      </section>
        
       {/*Projects*/}
       <section id="projects" className="px-6 py-24">
