@@ -5,7 +5,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import ConsentModal from "@/consent/ConsentModal";
 import { ConsentProvider } from "@/consent/ConsentProvider";
 import NicknameMenu from "@/consent/NicknameMenu";
+import Navbar from "./navbar/navbar";
 import "./globals.css";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,9 +39,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ConsentProvider>
+
+
           <NicknameMenu />
           {children}
           <ConsentModal terms={terms} />
+
+          <Navbar />
+
         </ConsentProvider>
       </body>
     </html>

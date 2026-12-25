@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link"
 
-export default function Error() {
+export default function Bot() {
   return (
     <div>
-      <h1> this will be the Secret page</h1>
+      <h1> neXtGen Bot soon to come </h1>
       <Link href="/">Back</Link>
     </div>
   );
