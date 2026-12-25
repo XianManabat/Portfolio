@@ -34,9 +34,11 @@ function Model({ url }: { url: string }) {
 }
 
 // url is empty until /api/hero answers, or when no model is uploaded yet
-export default function Hero3D({ url }: { url: string }) {
+// position: behind the whole page by default, almost black at night so the text over it stays readable;
+// /nimda passes "absolute" to keep it inside a box
+export default function Hero3D({ url, position = "fixed -z-10 dark:[&_canvas]:brightness-[0.12]" }: { url: string; position?: string }) {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-white">
+    <div aria-hidden className={`pointer-events-none inset-0 bg-white dark:bg-[#0B0B0B] ${position}`}>
       {url && (
         <HideOnError>
           <Canvas>

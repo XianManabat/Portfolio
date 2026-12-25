@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* "dark:" follows our own switch, not the visitor's device */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -20,11 +23,10 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* night mode: the menu puts the class "dark" on <html>, and that turns on these and every "dark:" color */
+.dark {
+  --background: #0b0b0b;
+  --foreground: #f5f5f7;
 }
 
 body {
