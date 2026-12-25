@@ -10,6 +10,14 @@
   --color-foreground: var(--foreground);
   /* Apple devices use their own SF Pro, everything else uses Inter */
   --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), sans-serif;
+  --animate-roll: roll 30s linear infinite;
+}
+
+/* skills bar: slide left by its own full width, then start over */
+@keyframes roll {
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 @media (prefers-color-scheme: dark) {

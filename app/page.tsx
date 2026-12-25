@@ -1,8 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useEffect } from "react";
 import Hero3D from "./api/hero/3d";
+import ExploreButton from "./resume/ExploreButton";
+import SkillsBar from "./projects/SkillsBar";
+import ProjectList from "./projects/ProjectList";
+import { sampleProjects } from "./projects/sampleProjects";
 
 export default function Home() {
   const [title, setTitle] = useState("Currently in beta, hire me for the full release.");
@@ -37,8 +40,11 @@ export default function Home() {
       </section>
        
       {/*Projects*/}
-      <section id="projects" className="px-6 py-24">
-          <h2 className="text-3xl font-bold">Projects</h2>
+      <section id="projects" className="flex w-full flex-col items-center gap-16 pb-24">
+          <h2 className="sr-only">Projects</h2>
+          <SkillsBar />
+          <ProjectList projects={sampleProjects.slice(0, 5)} />
+          <ExploreButton />
       </section>
 
       {/*Footers*/}
