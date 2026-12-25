@@ -5,13 +5,17 @@ import { getDb, isLoggedIn } from "@/lib/auth";
 
 const TITLE_ID = 2;
 const SUBTITLE_ID = 3;
+const MODEL_ID = 4; // file name of the 3d model, saved by /api/hero/model
 
 export async function GET() {
-  const { data, error } = await getDb().from("site_message").select("id, text").in("id", [TITLE_ID, SUBTITLE_ID]);
+  const db = getDb();
+  const { data, error } = await db.from("site_message").select("id, text").in("id", [TITLE_ID, SUBTITLE_ID, MODEL_ID]);
   if (error) console.error("load hero failed:", error.message);
 
   const find = (id: number) => data?.find((row) => row.id === id)?.text ?? "";
-  return Response.json({ title: find(TITLE_ID), subtitle: find(SUBTITLE_ID) });
+  const model = find(MODEL_ID);
+  const modelUrl = model ? db.storage.from("hero-3d").getPublicUrl(model).data.publicUrl : "";
+  return Response.json({ title: find(TITLE_ID), subtitle: find(SUBTITLE_ID), modelUrl });
 }
 
 export async function POST(request: Request) {
