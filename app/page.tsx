@@ -5,6 +5,8 @@ import { useState, useEffect } from "react";
 
 export default function Home() {
   const [message, setMessage] = useState("");
+  const [title, setTitle] = useState("Currently in beta, hire me for the full release.");
+    const [subtitle, setSubtitle] = useState("By: Jeremiah Felix (xian) M. Manabat");
 
   useEffect(() => {
     fetch("/api/message")
@@ -15,9 +17,10 @@ export default function Home() {
   return (
     // full-screen dark background, everything centered
     <main className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col items-center justify-center gap-10 px-6">
-      <h1 className="text-4xl font-bold tracking-tight">Welcome</h1>
+      
+    
 
-      {/* card that shows the admin's message 
+      {/* card that shows the admin's message */}
       <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-6 text-center">
         <p className="mb-2 text-xs uppercase tracking-widest text-indigo-400">
           Latest message
@@ -25,7 +28,7 @@ export default function Home() {
         
         <p className="text-lg">{message || "No message yet."}</p>q
       </div>
-      */}
+       
       {/*Projects*/}
       <section id="projects" className="px-6 py-24">
           <h2 className="text-3xl font-bold">Projects</h2>
